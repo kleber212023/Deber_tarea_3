@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Tipo_Datos.Models.Entidades.ClientesModel>
+@{
+    ViewData["Title"] = "Ventas - Lista de Clientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Lista de Clientes</h1>
+<p>
+    <a href="Crear Nuevo Cliente" id="btnCrearCliente" class="btn btn-primary">Crear Cliente</a>
+</p>
+
+<table class="table table-responsive table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Crear Nuevo Cliente</th>
+            <th>Nombre Cliente</th>
+            <th>RUC</th>
+            <th>Telefono</th>
+            <th>Email</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@Html.DisplayFor(modelItem => item.Nombres)</td>
+                <td>@Html.DisplayFor(modelItem => item.Cedula_RUC)</td>
+                <td>@Html.DisplayFor(modelItem => item.Cedula_RUC)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>
+                    <a asp-action="Editar" class="btn btn-outline-success" asp-route-id="@item.Id">Editar</a>
+                    @if (item.isDelete == true)
+                    {
+                        <a asp-action="Delete" class="btn btn-outline-danger" asp-route-id="@item.Id">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="modal fade" id="crearClienteModal" tabindex="-1" role="dialog" aria-labelledby="crearClienteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="crearClienteModalLabel">Crear Nuevo Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="formularioModal"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
